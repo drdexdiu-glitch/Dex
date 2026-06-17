@@ -9,6 +9,8 @@ const sections = [
   { id: 'philosophy', label: 'Philosophy' },
   { id: 'client-profile', label: 'Client Profile' },
   { id: 'onboarding', label: 'Onboarding' },
+  { id: 'dexa', label: 'DEXA Scan' },
+  { id: 'hr-zones', label: 'HR Zones' },
   { id: 'nutrition', label: 'Nutrition System' },
   { id: 'training', label: 'Training System' },
   { id: 'recovery', label: 'Recovery' },
@@ -174,6 +176,188 @@ export default function SOPPage() {
               formula="Minimum: 3 days/week × 45–60 min | Optimal: 4 days/week"
               example="If they can only do 3, make them count. Quality > frequency."
             />
+          </div>
+        </SubSection>
+      </Section>
+
+      {/* DEXA Scan */}
+      <Section id="dexa" title="DEXA Scan — How to Read & Use It" accent="blue">
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-5">
+          <p className="text-sm font-semibold text-blue-800 mb-1">Why DEXA Changes Everything</p>
+          <p className="text-sm text-blue-700">
+            Most coaches guess at calorie targets and protein based on total bodyweight. DEXA gives us the actual data:
+            how much is muscle, how much is fat, where the fat lives, and what the resting metabolic rate truly is.
+            A DEXA-informed plan is dramatically more accurate than any formula.
+          </p>
+        </div>
+
+        <SubSection title="What a DEXA Report Gives You">
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { metric: 'Total Body Fat %', use: 'Sets the goal post. &lt;15% is lean, 15–20% is healthy, 20–25% is the most common starting point for our clients, 25%+ is where health risks increase.' },
+              { metric: 'Lean Body Mass (lbs)', use: 'The golden number. Set protein at 0.8–1g per lb of LBM — not total weight. More accurate muscle preservation during a cut.' },
+              { metric: 'Visceral Fat (grams)', use: 'The most important health metric. &gt;100g is elevated and requires aggressive Zone 2 cardio + stress reduction. &gt;200g = refer to doctor.' },
+              { metric: 'Resting Metabolic Rate', use: 'Some DEXA machines estimate RMR. Use this instead of any formula — multiply by 1.4–1.6 for total daily calories, then subtract 400 for fat loss.' },
+              { metric: 'Android vs Gynoid Fat', use: 'Android (core/belly fat) &gt; Gynoid (hip fat) = apple shape = higher metabolic risk. Prioritize Zone 2 cardio to target visceral fat.' },
+              { metric: 'Arm/Leg Lean Mass', use: 'Reveals muscle imbalances. Low leg lean vs arm lean = prioritize compound lower body movements. Coaches can program accordingly.' },
+            ].map(item => (
+              <div key={item.metric} className="bg-gray-50 rounded-lg p-3">
+                <p className="text-xs font-semibold text-gray-800 mb-1">{item.metric}</p>
+                <p className="text-xs text-gray-600" dangerouslySetInnerHTML={{ __html: item.use }} />
+              </div>
+            ))}
+          </div>
+        </SubSection>
+
+        <SubSection title="DEXA-Based Target Formula">
+          <div className="space-y-3">
+            <CalcBox
+              label="Protein Target (DEXA method)"
+              formula="Lean Body Mass (lbs) × 0.8–1.0 = daily protein (grams)"
+              example="Client has 155 lbs LBM → 124–155g protein/day (not based on 200 lb total weight)"
+            />
+            <CalcBox
+              label="Calorie Target (DEXA method)"
+              formula="DEXA RMR × 1.4 (sedentary) to 1.6 (active) = maintenance | Subtract 350–500 for fat loss"
+              example="RMR 1,900 × 1.55 = 2,945 maintenance → 2,445–2,595 for steady fat loss"
+            />
+            <CalcBox
+              label="Fat Loss Rate Expectation"
+              formula="Higher body fat = faster safe loss rate | &gt;20% BF: up to 1.5 lbs/week | &lt;15% BF: 0.25–0.5 lbs/week max"
+              example="Client at 26% BF can sustain 1–1.5 lbs/week loss. Client at 13% BF: 0.5 lbs max."
+            />
+          </div>
+        </SubSection>
+
+        <SubSection title="Scan Frequency Protocol">
+          <div className="space-y-2 text-sm">
+            {[
+              { timing: 'Baseline scan', when: 'Before program starts (Week 1)', why: 'Establishes true composition, personalizes all targets' },
+              { timing: '90-day scan', when: 'End of Phase 2 (Week 12)', why: 'Quantifies transformation — most motivating moment of the program' },
+              { timing: 'Every 6 months', when: 'Ongoing for maintenance clients', why: 'Tracks long-term muscle retention, catches visceral fat creep early' },
+            ].map(item => (
+              <div key={item.timing} className="flex gap-4 bg-gray-50 rounded-lg p-3">
+                <div className="w-32 shrink-0">
+                  <p className="text-xs font-semibold text-gray-700">{item.timing}</p>
+                  <p className="text-xs text-gray-400">{item.when}</p>
+                </div>
+                <p className="text-xs text-gray-600">{item.why}</p>
+              </div>
+            ))}
+          </div>
+        </SubSection>
+
+        <SubSection title="After Each DEXA — Coach Action Checklist">
+          <ChecklistGroup items={[
+            { label: 'Update protein target based on LBM (not total weight)', note: 'Most common mistake — coaches set protein on total weight, which wastes money on supplements for fat tissue' },
+            { label: 'Recalculate calorie target using DEXA RMR if available', note: 'Formula-based RMR can be off by 200–400 cal/day — DEXA removes that guesswork' },
+            { label: 'Flag visceral fat status in coaching notes', note: 'If >100g, Zone 2 cardio goes from optional to mandatory' },
+            { label: 'Review muscle imbalances and update training split', note: 'Add extra lower body volume if leg lean mass is low relative to arms' },
+            { label: 'Show client the numbers and explain what changed', note: 'Seeing actual muscle gained (even while weight stayed flat) is incredibly motivating' },
+          ]} />
+        </SubSection>
+      </Section>
+
+      {/* HR Zones */}
+      <Section id="hr-zones" title="HR Training Zones — Personalized by Data" accent="red">
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-5">
+          <p className="text-sm font-semibold text-red-800 mb-1">Why Generic HR Zone Advice Fails</p>
+          <p className="text-sm text-red-700">
+            &quot;Keep your heart rate between 120–140&quot; is useless without context. A 45-year-old with a resting HR of 45
+            (fit athlete) has completely different zones than a 45-year-old with a resting HR of 78 (sedentary).
+            Personalized zones change training quality immediately.
+          </p>
+        </div>
+
+        <SubSection title="How to Establish Max HR">
+          <div className="grid grid-cols-3 gap-3">
+            <div className="bg-red-50 border border-red-100 rounded-lg p-3">
+              <p className="text-xs font-semibold text-red-700 mb-1">Most Accurate</p>
+              <p className="text-xs text-gray-600">Lab VO2 max test or field test: 1-mile run at maximal effort, final 400m at absolute maximum pace. Record peak HR.</p>
+            </div>
+            <div className="bg-orange-50 border border-orange-100 rounded-lg p-3">
+              <p className="text-xs font-semibold text-orange-700 mb-1">Wearable Data</p>
+              <p className="text-xs text-gray-600">Garmin, Apple Watch, Polar — check their 90-day max HR in training data. Usually accurate within 2–5 bpm.</p>
+            </div>
+            <div className="bg-gray-50 border border-gray-100 rounded-lg p-3">
+              <p className="text-xs font-semibold text-gray-700 mb-1">Age Formula (Fallback)</p>
+              <p className="text-xs text-gray-600">220 − age. Works for most sedentary clients. Fit clients often exceed this by 10–15 bpm — upgrade if possible.</p>
+            </div>
+          </div>
+        </SubSection>
+
+        <SubSection title="The Karvonen Method (Why We Use It)">
+          <p className="text-sm text-gray-600 mb-3">
+            Simple percentage of max HR ignores fitness level. The Karvonen method accounts for resting HR,
+            making zones that adapt to how fit a client already is.
+          </p>
+          <div className="bg-gray-50 rounded-lg p-4">
+            <p className="text-xs font-mono text-gray-700 mb-2">Zone HR = Resting HR + (Max HR − Resting HR) × Target %</p>
+            <p className="text-xs text-gray-500 mb-3">Example: Client age 42, max HR 178, resting HR 58</p>
+            <div className="space-y-1">
+              {[
+                { zone: 'Zone 1 (50–60%)', result: '58 + (178–58) × 0.50 = 118 bpm min' },
+                { zone: 'Zone 2 (60–70%)', result: '58 + (178–58) × 0.60 = 130 to 142 bpm' },
+                { zone: 'Zone 3 (70–80%)', result: '58 + (178–58) × 0.70 = 142 to 154 bpm' },
+                { zone: 'Zone 4 (80–90%)', result: '58 + (178–58) × 0.80 = 154 to 166 bpm' },
+                { zone: 'Zone 5 (90–100%)', result: '58 + (178–58) × 0.90 = 166 to 178 bpm' },
+              ].map(r => (
+                <div key={r.zone} className="flex gap-4 text-xs">
+                  <span className="text-gray-500 w-28 shrink-0">{r.zone}</span>
+                  <span className="text-gray-700">{r.result}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </SubSection>
+
+        <SubSection title="The Zone 2 Protocol — The Money Zone">
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-3">
+            <p className="text-sm font-semibold text-blue-800 mb-2">Zone 2 is the fat loss accelerator for business owners</p>
+            <p className="text-sm text-blue-700">
+              Zone 2 training builds the aerobic base, burns fat as primary fuel, reduces cortisol, improves sleep quality,
+              and creates a calorie deficit without the recovery cost of high-intensity work.
+              For a business owner already running on high stress, Zone 2 is the <em>only</em> cardio type that doesn&apos;t create more stress.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-gray-50 rounded-lg p-3">
+              <p className="text-xs font-semibold text-gray-700 mb-2">Zone 2 Protocol</p>
+              <ul className="space-y-1 text-xs text-gray-600">
+                <li>→ Duration: 30–60 minutes per session</li>
+                <li>→ Frequency: 2–4× per week (based on visceral fat)</li>
+                <li>→ Tools: Incline treadmill, bike, rowing, elliptical</li>
+                <li>→ Talk test: Should be able to hold a conversation</li>
+                <li>→ Best time: Morning fasted or post-workout</li>
+              </ul>
+            </div>
+            <div className="bg-gray-50 rounded-lg p-3">
+              <p className="text-xs font-semibold text-gray-700 mb-2">How to Verify Zone 2</p>
+              <ul className="space-y-1 text-xs text-gray-600">
+                <li>→ Client wears heart rate monitor (chest strap is most accurate)</li>
+                <li>→ HR stays in their Zone 2 range throughout</li>
+                <li>→ Use Garmin/Apple Watch &quot;heart rate zones&quot; display</li>
+                <li>→ If HR drifts above Zone 2 → slow down, reduce incline</li>
+                <li>→ Over weeks, they can go faster at the same HR = fitness improving</li>
+              </ul>
+            </div>
+          </div>
+        </SubSection>
+
+        <SubSection title="Connecting Wearables to Training">
+          <div className="space-y-2 text-sm">
+            {[
+              { device: 'Garmin / Polar', setup: 'Input custom zones in the app settings. Use Karvonen values. Garmin will display zone during workout.', tip: 'Garmin also shows time-in-zone post-workout — screenshot and send to coach' },
+              { device: 'Apple Watch', setup: 'Apple uses 3 zones by default. In the Fitness app, set "Custom Workout" and display HR. Use our Karvonen Zone 2 bpm range as a target.' , tip: 'Pair with Zones app for better zone visibility' },
+              { device: 'Oura Ring', setup: 'Oura tracks HRV and readiness. Low readiness score (&lt;70) = reduce training intensity that day.', tip: 'HRV below personal baseline for 3+ days = stress/recovery issue — flag for coaching intervention' },
+              { device: 'No wearable', setup: 'Use the talk test: at Zone 2, the client should be able to speak in sentences but couldn\'t sing.', tip: 'RPE (Rate of Perceived Exertion) 5–6 out of 10 = approximately Zone 2' },
+            ].map(item => (
+              <div key={item.device} className="bg-gray-50 rounded-lg p-3">
+                <p className="text-xs font-semibold text-gray-700 mb-1">{item.device}</p>
+                <p className="text-xs text-gray-600 mb-1">{item.setup}</p>
+                <p className="text-xs text-blue-600">Tip: {item.tip}</p>
+              </div>
+            ))}
           </div>
         </SubSection>
       </Section>
