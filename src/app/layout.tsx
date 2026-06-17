@@ -16,7 +16,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="bg-white border-b border-gray-200">
           <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
             <a href="/" className="text-lg font-bold text-gray-900 tracking-tight">Dex</a>
-            <span className="text-xs text-gray-400">Personal Knowledge Base</span>
+            <nav className="flex items-center gap-4">
+              <a href="/sop" className="text-xs font-medium text-gray-600 hover:text-gray-900 transition-colors px-2 py-1 rounded hover:bg-gray-100">
+                Men&apos;s Division SOP
+              </a>
+              <span className="text-xs text-gray-400">Personal Knowledge Base</span>
+            </nav>
           </div>
         </header>
         <main className="max-w-3xl mx-auto px-4 py-8">
