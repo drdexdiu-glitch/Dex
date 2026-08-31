@@ -5,6 +5,9 @@
 /.next/
 /out/
 
+# typescript
+*.tsbuildinfo
+
 # database (local only)
 dex.db
 
