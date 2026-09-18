@@ -12,17 +12,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-gray-50 min-h-screen`}>
-        <header className="bg-white border-b border-gray-200">
-          <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
-            <a href="/" className="text-lg font-bold text-gray-900 tracking-tight">Dex</a>
-            <span className="text-xs text-gray-400">Personal Knowledge Base</span>
-          </div>
-        </header>
-        <main className="max-w-3xl mx-auto px-4 py-8">
-          {children}
-        </main>
-      </body>
+      <body className={inter.className}>{children}</body>
     </html>
   )
 }
